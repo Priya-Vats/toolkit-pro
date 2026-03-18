@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Username Generator - Generate creative, unique usernames instantly for gaming, social media, and online accounts. No signup required.">
+    <meta name="keywords" content="username generator, creative usernames, online name generator, username ideas, gaming usernames, free tool">
+    <meta name="author" content="ToolKit Pro">
+    <meta name="theme-color" content="#111827">
+    <title>Username Generator – Create Unique Usernames | ToolKit Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">ToolKit Pro</a>
+            <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
+            <ul class="nav-links" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li class="nav-dropdown">
+                    <button class="nav-dropdown-trigger">Services</button>
+                    <div class="nav-dropdown-content">
+                        <a href="bmi-calculator.html">BMI Calculator</a>
+                        <a href="word-counter.html">Word Counter</a>
+                        <a href="password-generator.html">Password Generator</a>
+                        <a href="age-calculator.html">Age Calculator</a>
+                        <a href="username-generator.html">Username Generator</a>
+                        <a href="text-case-converter.html">Text Case Converter</a>
+                    </div>
+                </li>
+                <li><a href="about.html">About</a></li>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Tool Section -->
+    <section class="container mt-4">
+        <h1 style="color: var(--primary); margin-bottom: 0.5rem;">Username Generator</h1>
+        <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 2rem;">Generate creative and unique usernames for gaming, social media, and online accounts instantly.</p>
+
+        <div class="card">
+            <h2 style="margin-top: 0;">Generate a Username</h2>
+            
+            <div class="form-group">
+                <label for="usernameLength">Username Length:</label>
+                <select id="usernameLength" onchange="generateUsername()" style="width: 100%; padding: 0.75rem; border: 2px solid var(--primary); border-radius: 8px; font-size: 1rem;">
+                    <option value="6">Short (6 characters)</option>
+                    <option value="8" selected>Medium (8 characters)</option>
+                    <option value="10">Long (10 characters)</option>
+                    <option value="12">Extra Long (12 characters)</option>
+                </select>
+            </div>
+
+            <button onclick="generateUsername()" style="width: 100%; padding: 0.75rem; font-size: 1rem; margin-bottom: 1rem;">Generate Username</button>
+
+            <div id="usernameOutput" style="display: none;">
+                <div style="display: flex; gap: 1rem;">
+                    <input type="text" id="usernameResult" readonly style="flex: 1; padding: 1rem; border: 2px solid var(--accent); border-radius: 8px; font-family: monospace; font-size: 1rem;">
+                    <button onclick="copyToClipboard('usernameResult')" style="padding: 1rem 2rem; background: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">📋 Copy</button>
+                </div>
+            </div>
+
+            <button onclick="generateUsername()" style="width: 100%; padding: 0.75rem; font-size: 1rem; margin-top: 1rem; background: var(--secondary); color: white; border: none; border-radius: 8px; cursor: pointer;">🔄 Generate Another</button>
+        </div>
+    </section>
+
+    <!-- How to Use Section -->
+    <section class="container mt-4">
+        <h2>How to Use the Username Generator</h2>
+        <div style="background: var(--background); padding: 2rem; border-radius: 12px; border-left: 4px solid var(--accent);">
+            <ol style="line-height: 2;">
+                <li><strong>Select Length:</strong> Choose your preferred username length (6, 8, 10, or 12 characters).</li>
+                <li><strong>Generate:</strong> Click "Generate Username" to create a random username.</li>
+                <li><strong>View Result:</strong> Your generated username appears in the text field below.</li>
+                <li><strong>Copy:</strong> Click the copy button to copy the username to your clipboard.</li>
+                <li><strong>Use It:</strong> Paste the username into your gaming or social media account.</li>
+                <li><strong>Generate More:</strong> Create as many usernames as you need with the "Generate Another" button.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Why Use a Username Generator -->
+    <section class="container mt-4">
+        <h2>Why Use a Username Generator?</h2>
+        <div style="background: var(--background); padding: 2rem; border-radius: 12px;">
+            <h3>For Gamers</h3>
+            <p>Stand out in gaming communities with unique, memorable usernames. Whether you play competitive esports or casual games, our generator creates cool gaming usernames that haven't been taken. Many gamers struggle finding available names on platforms like Steam, Discord, or Twitch – our tool helps you get creative alternatives instantly.</p>
+
+            <h3>For Social Media Users</h3>
+            <p>Create consistent usernames across multiple platforms. Using the same username on Instagram, Twitter, TikTok, and YouTube builds a cohesive online presence and makes you easier to find. Our generator creates cohesive usernames that work across different social platforms.</p>
+
+            <h3>For Content Creators</h3>
+            <p>Building a personal brand starts with a great username. Content creators need memorable handles that reflect their niche and personality. A well-chosen username helps viewers remember and find you across all platforms.</p>
+
+            <h3>For Business Accounts</h3>
+            <p>Professional usernames project credibility for business accounts. If your desired company name is taken, our generator creates professional alternative usernames that still convey your brand identity.</p>
+
+            <h3>For Privacy Conscious Users</h3>
+            <p>Never use personal information in usernames. Avoid including your real name, birth year, or email address. Our generator creates anonymous usernames that protect your privacy while staying creative and memorable.</p>
+
+            <h3>Key Advantages</h3>
+            <ul>
+                <li><strong>Instant Creativity:</strong> Get fresh ideas instantly without brainstorming</li>
+                <li><strong>Completely Free:</strong> No subscription or registration required</li>
+                <li><strong>Memorable Names:</strong> Combinations are easier to remember than random strings</li>
+                <li><strong>Privacy Protected:</strong> Your generated names stay in your browser</li>
+                <li><strong>Infinite Options:</strong> Generate unlimited usernames</li>
+                <li><strong>Multiple Lengths:</strong> Choose the perfect length for your needs</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Username Ideas & Tips Section -->
+    <section class="container mt-4">
+        <h2>Username Ideas & Best Practices</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;">
+            <div class="card" style="background: var(--background); border-left: 4px solid var(--accent);">
+                <h3 style="margin-top: 0;">✅ Good Username Practices</h3>
+                <ul>
+                    <li>Keep it simple and easy to spell</li>
+                    <li>Make it memorable and unique</li>
+                    <li>Avoid personal information</li>
+                    <li>Use consistent names across platforms</li>
+                    <li>Keep it appropriate for all audiences</li>
+                    <li>Avoid numbers that look like substitutes</li>
+                </ul>
+            </div>
+            <div class="card" style="background: var(--background); border-left: 4px solid #EF4444;">
+                <h3 style="margin-top: 0;">❌ Avoid These Mistakes</h3>
+                <ul>
+                    <li>Personal information (birthdate, names)</li>
+                    <li>Email addresses embedded in usernames</li>
+                    <li>Offensive or inappropriate content</li>
+                    <li>Names too similar to famous people's</li>
+                    <li>Excessive numbers or special characters</li>
+                    <li>Usernames that are too long</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card" style="background: var(--background); border-left: 4px solid var(--secondary); margin-top: 2rem;">
+            <h3 style="margin-top: 0;">Popular Username Styles</h3>
+            <p>Our generator creates usernames inspired by several popular styles:</p>
+            <ul>
+                <li><strong>Combination Names:</strong> Clever combinations of adjectives and nouns (e.g., "SmartFox", "QuickWolf")</li>
+                <li><strong>Action-Based:</strong> Verbs with nouns for dynamic usernames</li>
+                <li><strong>Descriptive:</strong> Usernames that hint at interests or personality</li>
+                <li><strong>Neutral:</strong> Names without obvious meaning – great for privacy</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Platform-Specific Tips -->
+    <section class="container mt-4">
+        <h2>Platform-Specific Username Tips</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+            <div class="card" style="background: var(--background);">
+                <h3 style="margin-top: 0;">🎮 Gaming Platforms</h3>
+                <p><strong>Steam, Discord, Twitch:</strong> Use creative, memorable names. Gaming communities appreciate unique usernames. Avoid offensive words that might get flagged.</p>
+            </div>
+            <div class="card" style="background: var(--background);">
+                <h3 style="margin-top: 0;">📱 Social Media</h3>
+                <p><strong>Instagram, TikTok, Twitter:</strong> Keep it brand-consistent. Use the same username across platforms if possible. Shorter is usually better.</p>
+            </div>
+            <div class="card" style="background: var(--background);">
+                <h3 style="margin-top: 0;">💼 Professional Sites</h3>
+                <p><strong>LinkedIn, GitHub:</strong> Use your real name or professional variant. These platforms benefit from clarity about who you are.</p>
+            </div>
+            <div class="card" style="background: var(--background);">
+                <h3 style="margin-top: 0;">🎓 Communities</h3>
+                <p><strong>Forums, Reddit:</strong> Match to the community culture. Different communities have different username conventions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="container mt-4">
+        <h2>Frequently Asked Questions</h2>
+        <div style="border-top: 2px solid var(--primary);">
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">Can I regenerate usernames?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Yes! Our generator has a "Generate Another" button. You can create as many usernames as you want. Keep generating until you find the perfect one for your needs.</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">Are these usernames available on all platforms?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Generated usernames are random combinations, so availability varies by platform. Just because it's generated doesn't mean it's available on your chosen platform – you'll need to check availability when creating your account.</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">Can I customize the username generator?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Our current generator creates random combinations. You can adjust the length (6, 8, 10, or 12 characters) and generate multiple options, then manually edit if needed.</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">Should I include numbers in my username?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">While our generator doesn't add numbers, you can manually edit generated usernames. Numbers work well for distinguishing usernames (e.g., "Fox2024"), but avoid numbers that look like letter substitutions (0 for O, 1 for I).</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">How long should a username be?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Ideal username length is 6-12 characters. Shorter usernames are easier to remember and share, while longer ones allow for more descriptive combinations. Most platforms support 3-30 characters.</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">Is my generated username private?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Absolutely! All username generation happens in your browser. We never collect, store, or transmit your generated usernames. Complete privacy is guaranteed.</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="container mt-4 mb-4">
+        <div class="card" style="background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%); color: white; text-align: center;">
+            <h2 style="margin-top: 0; color: white;">Find Your Perfect Username</h2>
+            <p>Generate creative, unique usernames instantly for any platform or purpose.</p>
+            <a href="#top" class="cta-btn" style="background: white; color: var(--accent); border: none; margin-top: 1rem;">Generate Usernames</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>⚙️ ToolKit Pro</h4>
+                <p style="color: #D1D5DB; font-size: 0.95rem;">Smart online tools designed for productivity and simplicity.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tools</h4>
+                <ul>
+                    <li><a href="bmi-calculator.html">BMI Calculator</a></li>
+                    <li><a href="word-counter.html">Word Counter</a></li>
+                    <li><a href="password-generator.html">Password Generator</a></li>
+                    <li><a href="age-calculator.html">Age Calculator</a></li>
+                    <li><a href="username-generator.html">Username Generator</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ToolKit Pro. All rights reserved. | Designed with ❤️ for your productivity.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Navigation menu + dropdown behavior
+        const navToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.getElementById('navMenu');
+        const navDropdowns = document.querySelectorAll('.nav-dropdown');
+        const mobileQuery = window.matchMedia('(max-width: 768px)');
+
+        function closeAllDropdowns() {
+            navDropdowns.forEach(dd => dd.classList.remove('active'));
+        }
+
+        function closeMobileMenu() {
+            if (!navMenu || !navToggle) return;
+            navMenu.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+        }
+
+        if (navToggle && navMenu) {
+            navToggle.addEventListener('click', function() {
+                const isOpen = navMenu.classList.toggle('open');
+                navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                if (!isOpen) closeAllDropdowns();
+            });
+        }
+
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(trigger => {
+            trigger.addEventListener('click', function(e) {
+                if (mobileQuery.matches) {
+                    e.preventDefault();
+                }
+
+                const parentDropdown = this.parentElement;
+                const willOpen = !parentDropdown.classList.contains('active');
+                closeAllDropdowns();
+                if (willOpen) {
+                    parentDropdown.classList.add('active');
+                }
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                closeAllDropdowns();
+            }
+
+            if (mobileQuery.matches && navMenu && navToggle && !e.target.closest('nav')) {
+                closeMobileMenu();
+            }
+        });
+
+        window.addEventListener('resize', function() {
+            if (!mobileQuery.matches) {
+                closeMobileMenu();
+                closeAllDropdowns();
+            }
+        });
+
+        // ============= USERNAME GENERATOR =============
+        const adjectives = [
+            'Cool', 'Happy', 'Smart', 'Quick', 'Bright', 'Swift', 'Bold', 'Sharp', 'Wise', 'Noble',
+            'Keen', 'Agile', 'Steady', 'True', 'Brave', 'Cyber', 'Digital', 'Silver', 'Golden', 'Fierce',
+            'Quiet', 'Sunny', 'Mighty', 'Silent', 'Cosmic', 'Swift', 'Vivid', 'Epic', 'Grand', 'Zen'
+        ];
+        
+        const nouns = [
+            'Fox', 'Wolf', 'Bear', 'Tiger', 'Eagle', 'Lion', 'Hawk', 'Panda', 'Shark', 'Dragon',
+            'Phoenix', 'Falcon', 'Snake', 'Raven', 'Star', 'Knight', 'Wizard', 'Shadow', 'Thunder', 'Ninja',
+            'Cyber', 'Pixel', 'Atom', 'Frost', 'Storm', 'Wave', 'Wind', 'Flame', 'Light', 'Echo'
+        ];
+
+        function generateUsername() {
+            const length = parseInt(document.getElementById('usernameLength').value);
+            
+            const adjective = adjectives[Math.floor(Math.random() * adjectives.length)];
+            const noun = nouns[Math.floor(Math.random() * nouns.length)];
+            
+            let username = (adjective + noun).toLowerCase();
+            
+            // Adjust length if needed
+            if (username.length > length) {
+                username = username.substring(0, length);
+            } else if (username.length < length) {
+                const padding = length - username.length;
+                username += Math.floor(Math.random() * Math.pow(10, padding));
+            }
+            
+            document.getElementById('usernameResult').value = username;
+            document.getElementById('usernameOutput').style.display = 'block';
+        }
+
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            element.select();
+            document.execCommand('copy');
+            
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = '✓ Copied!';
+            setTimeout(() => {
+                btn.textContent = originalText;
+            }, 2000);
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', function() {
+            generateUsername();
+        });
+    </script>
+</body>
+</html>
+
+
+

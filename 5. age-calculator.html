@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Age Calculator - Calculate your exact age in years, months, and days. Instantly find out how old you are and how many days you've lived.">
+    <meta name="keywords" content="age calculator, birthday calculator, how old am I, age in days, age calculator tool, free tool">
+    <meta name="author" content="ToolKit Pro">
+    <meta name="theme-color" content="#111827">
+    <title>Age Calculator – Calculate Your Exact Age | ToolKit Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">ToolKit Pro</a>
+            <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
+            <ul class="nav-links" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li class="nav-dropdown">
+                    <button class="nav-dropdown-trigger">Services</button>
+                    <div class="nav-dropdown-content">
+                        <a href="bmi-calculator.html">BMI Calculator</a>
+                        <a href="word-counter.html">Word Counter</a>
+                        <a href="password-generator.html">Password Generator</a>
+                        <a href="age-calculator.html">Age Calculator</a>
+                        <a href="username-generator.html">Username Generator</a>
+                        <a href="text-case-converter.html">Text Case Converter</a>
+                    </div>
+                </li>
+                <li><a href="about.html">About</a></li>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Tool Section -->
+    <section class="container mt-4">
+        <h1 style="color: var(--primary); margin-bottom: 0.5rem;">Age Calculator</h1>
+        <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 2rem;">Calculate your exact age in years, months, and days. Find out how many days you've been alive!</p>
+
+        <div class="card">
+            <h2 style="margin-top: 0;">Calculate Your Age</h2>
+            
+            <div class="form-group">
+                <label for="dobInput">Select Your Date of Birth:</label>
+                <input type="date" id="dobInput" onchange="calculateAge()" style="width: 100%; padding: 0.75rem; border: 2px solid var(--primary); border-radius: 8px; font-size: 1rem;">
+            </div>
+
+            <div id="ageOutput" style="display: none; margin-top: 2rem;">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem;">
+                    <div style="background: var(--accent); color: white; padding: 1.5rem; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 0.9rem; opacity: 0.9;">Years</div>
+                        <div style="font-size: 2.5rem; font-weight: 700; margin-top: 0.5rem;" id="ageValue">-</div>
+                    </div>
+                    <div style="background: var(--secondary); color: white; padding: 1.5rem; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 0.9rem; opacity: 0.9;">Months</div>
+                        <div style="font-size: 2.5rem; font-weight: 700; margin-top: 0.5rem;" id="ageMonths">-</div>
+                    </div>
+                    <div style="background: var(--primary); color: white; padding: 1.5rem; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 0.9rem; opacity: 0.9;">Days</div>
+                        <div style="font-size: 2.5rem; font-weight: 700; margin-top: 0.5rem;" id="ageDays">-</div>
+                    </div>
+                </div>
+
+                <div style="background: var(--background); padding: 1.5rem; border-radius: 12px; border-left: 4px solid var(--accent);">
+                    <h3 style="margin-top: 0;">Detailed Information</h3>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                        <div>
+                            <p style="color: var(--text-secondary); margin-bottom: 0.25rem;">Total Days Lived</p>
+                            <p style="font-size: 1.5rem; font-weight: 700; margin: 0; color: var(--primary);" id="totalDays">-</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-secondary); margin-bottom: 0.25rem;">Total Hours</p>
+                            <p style="font-size: 1.5rem; font-weight: 700; margin: 0; color: var(--primary);" id="totalHours">-</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-secondary); margin-bottom: 0.25rem;">Total Minutes</p>
+                            <p style="font-size: 1.5rem; font-weight: 700; margin: 0; color: var(--primary);" id="totalMinutes">-</p>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-secondary); margin-bottom: 0.25rem;">Next Birthday In</p>
+                            <p style="font-size: 1.5rem; font-weight: 700; margin: 0; color: var(--primary);" id="daysToNextBday">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use Section -->
+    <section class="container mt-4">
+        <h2>How to Use the Age Calculator</h2>
+        <div style="background: var(--background); padding: 2rem; border-radius: 12px; border-left: 4px solid var(--accent);">
+            <ol style="line-height: 2;">
+                <li><strong>Select Your Birth Date:</strong> Click on the date input field and choose your date of birth from the calendar.</li>
+                <li><strong>Verify the Date:</strong> Make sure the date is correct (including day, month, and year).</li>
+                <li><strong>View Results:</strong> Your exact age displays immediately in years, months, and days.</li>
+                <li><strong>See Additional Info:</strong> View total days lived, hours, minutes, and days until your next birthday.</li>
+                <li><strong>Change Date:</strong> Select a different date anytime to recalculate.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Age Milestones Section -->
+    <section class="container mt-4">
+        <h2>Age Milestones & Life Events</h2>
+        <div style="background: var(--background); padding: 2rem; border-radius: 12px;">
+            <p>Understanding your age helps you appreciate life's important milestones. Here are significant age markers:</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 1.5rem;">
+                <div>
+                    <h3 style="margin-top: 0; color: var(--accent);">Early Life Stages</h3>
+                    <ul>
+                        <li><strong>Birth (0 years):</strong> Your journey begins</li>
+                        <li><strong>1 year:</strong> First birthday celebration</li>
+                        <li><strong>5 years:</strong> School entry age</li>
+                        <li><strong>13 years:</strong> Teenage years begin</li>
+                        <li><strong>18 years:</strong> Legal adulthood</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 style="margin-top: 0; color: var(--secondary);">Adult Milestones</h3>
+                    <ul>
+                        <li><strong>21 years:</strong> Full legal independence</li>
+                        <li><strong>30 years:</strong> Career establishment years</li>
+                        <li><strong>40 years:</strong> Mid-life period</li>
+                        <li><strong>50 years:</strong> Golden years approach</li>
+                        <li><strong>60+ years:</strong> Retirement & legacy years</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Calculating Age Around the World</h3>
+            <p>Age calculation methods vary by culture and context. In Western cultures, we count the number of completed years since birth. However, in some East Asian cultures (Korea, Vietnam), you're considered 1 year old at birth, and everyone ages a year on New Year's Day, not on their birthday.</p>
+
+            <h3>Age vs. Biological Age</h3>
+            <p>Chronological age (measured in years) differs from biological age. Lifestyle factors affect aging:</p>
+            <ul>
+                <li><strong>Healthy lifestyle:</strong> Regular exercise, balanced diet, quality sleep, and stress management slow biological aging</li>
+                <li><strong>Genetic factors:</strong> Inherited traits influence aging rate</li>
+                <li><strong>Environmental exposure:</strong> Sun damage, pollution, and toxins accelerate aging</li>
+                <li><strong>Mental health:</strong> Chronic stress accelerates biological aging</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="container mt-4">
+        <h2>Frequently Asked Questions</h2>
+        <div style="border-top: 2px solid var(--primary);">
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">How is age calculated?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Age is calculated by subtracting your birth date from today's date. The result shows completed years, remaining months, and remaining days. This calculation accounts for leap years and varying month lengths automatically.</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">What if I was born on February 29 (Leap Year)?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">People born on February 29 celebrate on February 28 or March 1 in non-leap years. Age calculators account for this, typically using February 28 as your birthday in non-leap years. You technically only have one "real" birthday every 4 years!</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">Is age the same everywhere in the world?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">No, age calculation varies by culture. In most Western countries, you're 0 at birth. In Korea and Vietnam, you're counted as 1 at birth and everyone ages on New Year's Day. In some Islamic cultures, the Islamic calendar is used instead of the Gregorian calendar.</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">How many days have I really lived?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Our calculator shows the total days lived from your birth date until today. This includes all leap years in between. On average, one year equals 365.25 days (accounting for leap years), so multiply your age by this for a rough estimate.</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">What's the oldest age someone can reach?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">The oldest verified person ever was Jeanne Calment of France, who lived to 122 years and 164 days. Current average life expectancy globally is around 73 years, but varies significantly by country and lifestyle factors.</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">Is my birth date data secure with this calculator?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Absolutely! Our age calculator processes your data entirely in your browser. We never send, store, or collect any of your personal information. Your birth date remains completely private and secure.</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- Fun Facts Section -->
+    <section class="container mt-4">
+        <h2>Fun Age-Related Facts</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;">
+            <div class="card" style="background: var(--background);">
+                <h3 style="margin-top: 0;"> 🧠 Brain Development</h3>
+                <p>Your brain continues developing until age 25. The prefrontal cortex, responsible for decision-making and impulse control, isn't fully developed until your mid-20s!</p>
+            </div>
+            <div class="card" style="background: var(--background);">
+                <h3 style="margin-top: 0;">⏰ Time Perception</h3>
+                <p>As you age, time seems to pass faster. A year at age 5 feels like 20% of your life, while a year at age 50 feels like 2%. This explains why summers felt longer as a child!</p>
+            </div>
+            <div class="card" style="background: var(--background);">
+                <h3 style="margin-top: 0;">💪 Physical Peak</h3>
+                <p>Most athletes peak between ages 25-35, with reaction time and muscle strength peaking around 30. However, endurance athletes can improve into their 40s and 50s.</p>
+            </div>
+            <div class="card" style="background: var(--background);">
+                <h3 style="margin-top: 0;">🧬 Cellular Age</h3>
+                <p>Your chronological age may differ from your cellular age based on lifestyle. Healthy habits can make you biologically younger than your actual age!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="container mt-4 mb-4">
+        <div class="card" style="background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%); color: white; text-align: center;">
+            <h2 style="margin-top: 0; color: white;">Calculate Your Age Today</h2>
+            <p>Discover exactly how old you are and celebrate the amazing days you've lived!</p>
+            <a href="#top" class="cta-btn" style="background: white; color: var(--accent); border: none; margin-top: 1rem;">Calculate My Age</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>⚙️ ToolKit Pro</h4>
+                <p style="color: #D1D5DB; font-size: 0.95rem;">Smart online tools designed for productivity and simplicity.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tools</h4>
+                <ul>
+                    <li><a href="bmi-calculator.html">BMI Calculator</a></li>
+                    <li><a href="word-counter.html">Word Counter</a></li>
+                    <li><a href="password-generator.html">Password Generator</a></li>
+                    <li><a href="age-calculator.html">Age Calculator</a></li>
+                    <li><a href="username-generator.html">Username Generator</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ToolKit Pro. All rights reserved. | Designed with ❤️ for your productivity.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Navigation menu + dropdown behavior
+        const navToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.getElementById('navMenu');
+        const navDropdowns = document.querySelectorAll('.nav-dropdown');
+        const mobileQuery = window.matchMedia('(max-width: 768px)');
+
+        function closeAllDropdowns() {
+            navDropdowns.forEach(dd => dd.classList.remove('active'));
+        }
+
+        function closeMobileMenu() {
+            if (!navMenu || !navToggle) return;
+            navMenu.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+        }
+
+        if (navToggle && navMenu) {
+            navToggle.addEventListener('click', function() {
+                const isOpen = navMenu.classList.toggle('open');
+                navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                if (!isOpen) closeAllDropdowns();
+            });
+        }
+
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(trigger => {
+            trigger.addEventListener('click', function(e) {
+                if (mobileQuery.matches) {
+                    e.preventDefault();
+                }
+
+                const parentDropdown = this.parentElement;
+                const willOpen = !parentDropdown.classList.contains('active');
+                closeAllDropdowns();
+                if (willOpen) {
+                    parentDropdown.classList.add('active');
+                }
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                closeAllDropdowns();
+            }
+
+            if (mobileQuery.matches && navMenu && navToggle && !e.target.closest('nav')) {
+                closeMobileMenu();
+            }
+        });
+
+        window.addEventListener('resize', function() {
+            if (!mobileQuery.matches) {
+                closeMobileMenu();
+                closeAllDropdowns();
+            }
+        });
+
+        // ============= AGE CALCULATOR =============
+        function calculateAge() {
+            const dobInput = document.getElementById('dobInput').value;
+            const ageOutput = document.getElementById('ageOutput');
+            
+            if (!dobInput) return;
+            
+            const dob = new Date(dobInput);
+            const today = new Date();
+            
+            if (dob > today) {
+                alert('Please enter a valid date of birth!');
+                return;
+            }
+            
+            let years = today.getFullYear() - dob.getFullYear();
+            let months = today.getMonth() - dob.getMonth();
+            let days = today.getDate() - dob.getDate();
+            
+            if (days < 0) {
+                months--;
+                days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+            }
+            
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            
+            // Calculate total days
+            const totalDays = Math.floor((today - dob) / (1000 * 60 * 60 * 24));
+            const totalHours = totalDays * 24;
+            const totalMinutes = totalHours * 60;
+            
+            // Calculate days to next birthday
+            let nextBday = new Date(today.getFullYear(), dob.getMonth(), dob.getDate());
+            if (nextBday < today) {
+                nextBday = new Date(today.getFullYear() + 1, dob.getMonth(), dob.getDate());
+            }
+            const daysToNextBday = Math.ceil((nextBday - today) / (1000 * 60 * 60 * 24));
+            
+            document.getElementById('ageValue').textContent = years;
+            document.getElementById('ageMonths').textContent = months;
+            document.getElementById('ageDays').textContent = days;
+            document.getElementById('totalDays').textContent = totalDays.toLocaleString();
+            document.getElementById('totalHours').textContent = totalHours.toLocaleString();
+            document.getElementById('totalMinutes').textContent = totalMinutes.toLocaleString();
+            document.getElementById('daysToNextBday').textContent = daysToNextBday + ' days';
+            
+            ageOutput.style.display = 'block';
+        }
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', function() {
+            // Auto-set max date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dobInput').max = today;
+        });
+    </script>
+</body>
+</html>
+
+
+

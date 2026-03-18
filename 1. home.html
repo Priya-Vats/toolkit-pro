@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ToolKit Pro - Smart online tools for productivity. Fast, secure, and beautiful tools for everyday use. No signup required.">
+    <meta name="keywords" content="online tools, productivity tools, word counter, password generator, age calculator, BMI calculator">
+    <meta name="author" content="ToolKit Pro">
+    <meta name="theme-color" content="#111827">
+    <title>ToolKit Pro – Smart Online Tools for Your Productivity</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">ToolKit Pro</a>
+            <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
+            <ul class="nav-links" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li class="nav-dropdown">
+                    <button class="nav-dropdown-trigger">Services</button>
+                    <div class="nav-dropdown-content">
+                        <a href="bmi-calculator.html">BMI Calculator</a>
+                        <a href="word-counter.html">Word Counter</a>
+                        <a href="password-generator.html">Password Generator</a>
+                        <a href="age-calculator.html">Age Calculator</a>
+                        <a href="username-generator.html">Username Generator</a>
+                        <a href="text-case-converter.html">Text Case Converter</a>
+                    </div>
+                </li>
+                <li><a href="about.html">About</a></li>
+                </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Smart Online Tools to Simplify Your Work</h1>
+            <p>Fast, secure, and beautifully designed tools for everyday use. No signup required, completely free.</p>
+            <a href="#features" class="cta-btn">Explore Tools</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="container">
+        <h2 class="text-center mb-3">Why Choose ToolKit Pro?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Lightning Fast</h3>
+                <p>Instant results. No loading waits. Get your answers in milliseconds.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure & Private</h3>
+                <p>100% browser-based. Your data never leaves your device.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>No Signup</h3>
+                <p>Start using tools instantly. No registration, no email required.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💻</div>
+                <h3>Works Everywhere</h3>
+                <p>Desktop, tablet, mobile. Access tools from any device anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="container mt-3">
+        <div class="card text-center max-width-text">
+            <h2 class="mb-2">Trusted by Thousands</h2>
+            <p style="margin-bottom: 0;">We're committed to providing the most reliable, secure, and user-friendly online tools. Your privacy is our priority.</p>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem;">
+                <div>
+                    <div style="font-size: 1.8rem; color: var(--accent); font-weight: 700;">100%</div>
+                    <div style="color: var(--text-secondary); font-size: 0.95rem;">Private & Secure</div>
+                </div>
+                <div>
+                    <div style="font-size: 1.8rem; color: var(--accent); font-weight: 700;">0ms</div>
+                    <div style="color: var(--text-secondary); font-size: 0.95rem;">Load Time</div>
+                </div>
+                <div>
+                    <div style="font-size: 1.8rem; color: var(--accent); font-weight: 700;">∞</div>
+                    <div style="color: var(--text-secondary); font-size: 0.95rem;">Free Forever</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>⚙️ ToolKit Pro</h4>
+                <p style="color: #D1D5DB; font-size: 0.95rem;">Smart online tools designed for productivity and simplicity.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tools</h4>
+                <ul>
+                    <li><a href="bmi-calculator.html">BMI Calculator</a></li>
+                    <li><a href="word-counter.html">Word Counter</a></li>
+                    <li><a href="password-generator.html">Password Generator</a></li>
+                    <li><a href="age-calculator.html">Age Calculator</a></li>
+                    <li><a href="username-generator.html">Username Generator</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ToolKit Pro. All rights reserved. | Designed with ❤️ for your productivity.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation menu + dropdown behavior
+        const navToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.getElementById('navMenu');
+        const navDropdowns = document.querySelectorAll('.nav-dropdown');
+        const mobileQuery = window.matchMedia('(max-width: 768px)');
+
+        function closeAllDropdowns() {
+            navDropdowns.forEach(dd => dd.classList.remove('active'));
+        }
+
+        function closeMobileMenu() {
+            if (!navMenu || !navToggle) return;
+            navMenu.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+        }
+
+        if (navToggle && navMenu) {
+            navToggle.addEventListener('click', function() {
+                const isOpen = navMenu.classList.toggle('open');
+                navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                if (!isOpen) closeAllDropdowns();
+            });
+        }
+
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(trigger => {
+            trigger.addEventListener('click', function(e) {
+                if (mobileQuery.matches) {
+                    e.preventDefault();
+                }
+
+                const parentDropdown = this.parentElement;
+                const willOpen = !parentDropdown.classList.contains('active');
+                closeAllDropdowns();
+                if (willOpen) {
+                    parentDropdown.classList.add('active');
+                }
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                closeAllDropdowns();
+            }
+
+            if (mobileQuery.matches && navMenu && navToggle && !e.target.closest('nav')) {
+                closeMobileMenu();
+            }
+        });
+
+        window.addEventListener('resize', function() {
+            if (!mobileQuery.matches) {
+                closeMobileMenu();
+                closeAllDropdowns();
+            }
+        });
+    </script>
+
+</body>
+</html>
+
+
+

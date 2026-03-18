@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Text Case Converter - Convert text between different cases instantly. Lowercase, UPPERCASE, Title Case, Sentence case, and more. Free online tool.">
+    <meta name="keywords" content="text case converter, lowercase, uppercase, title case, sentence case, change text case">
+    <meta name="author" content="ToolKit Pro">
+    <meta name="theme-color" content="#111827">
+    <title>Text Case Converter | ToolKit Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">ToolKit Pro</a>
+            <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
+            <ul class="nav-links" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li class="nav-dropdown">
+                    <button class="nav-dropdown-trigger">Services</button>
+                    <div class="nav-dropdown-content">
+                        <a href="bmi-calculator.html">BMI Calculator</a>
+                        <a href="word-counter.html">Word Counter</a>
+                        <a href="password-generator.html">Password Generator</a>
+                        <a href="age-calculator.html">Age Calculator</a>
+                        <a href="username-generator.html">Username Generator</a>
+                    </div>
+                </li>
+                <li><a href="about.html">About</a></li>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <section class="container mt-4">
+        <h1 style="color: var(--primary);">🔤 Text Case Converter</h1>
+        <p style="color: var(--text-secondary); font-size: 1.05rem;">Instantly convert text between different cases. Perfect for coding, writing, and content creation.</p>
+
+        <!-- Tool Section -->
+        <div class="card" style="margin: 2rem 0;">
+            <h2 style="margin-top: 0; color: var(--primary);">Enter Your Text</h2>
+            <textarea id="textInput" placeholder="Type or paste your text here..." style="width: 100%; height: 150px; padding: 1rem; border: 2px solid var(--primary); border-radius: 8px; font-family: 'Courier New', monospace; font-size: 0.95rem; resize: vertical;"></textarea>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-top: 1.5rem;">
+                <button onclick="convertCase('lowercase')" style="padding: 0.75rem; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">lowercase</button>
+                <button onclick="convertCase('uppercase')" style="padding: 0.75rem; background: var(--primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">UPPERCASE</button>
+                <button onclick="convertCase('capitalize')" style="padding: 0.75rem; background: var(--secondary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">Capitalize</button>
+                <button onclick="convertCase('title')" style="padding: 0.75rem; background: var(--secondary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">Title Case</button>
+                <button onclick="convertCase('sentence')" style="padding: 0.75rem; background: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">Sentence case</button>
+                <button onclick="convertCase('toggle')" style="padding: 0.75rem; background: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">tOGGLE cASE</button>
+                <button onclick="convertCase('alternating')" style="padding: 0.75rem; background: #8B5CF6; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">AlTeRnAtE</button>
+                <button onclick="clearText()" style="padding: 0.75rem; background: #EF4444; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">Clear</button>
+            </div>
+
+            <h2 style="margin-top: 2rem; color: var(--primary);">Converted Text</h2>
+            <div id="outputContainer" style="background: #F3F4F6; padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--secondary);">
+                <p id="textOutput" style="color: var(--text-secondary); font-family: 'Courier New', monospace; white-space: pre-wrap; word-break: break-word; margin: 0;">Your converted text will appear here...</p>
+            </div>
+
+            <button onclick="copyOutput()" style="margin-top: 1rem; padding: 0.75rem 1.5rem; background: var(--secondary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;" id="copyBtn">📋 Copy to Clipboard</button>
+        </div>
+
+        <!-- How to Use Section -->
+        <section class="card" style="margin: 2rem 0;">
+            <h2 style="color: var(--primary); margin-top: 0;">📖 How to Use Text Case Converter</h2>
+            <ol style="line-height: 1.8;">
+                <li><strong>Paste Your Text:</strong> Enter or paste the text you want to convert in the input textarea above</li>
+                <li><strong>Choose a Format:</strong> Click one of the conversion buttons (lowercase, UPPERCASE, Title Case, etc.)</li>
+                <li><strong>View Result:</strong> Your converted text appears instantly in the output box below</li>
+                <li><strong>Copy Output:</strong> Click "Copy to Clipboard" to copy the converted text for use elsewhere</li>
+                <li><strong>Try Another Format:</strong> Keep converting between different formats as needed</li>
+            </ol>
+        </section>
+
+        <!-- Educational Content -->
+        <section class="card" style="margin: 2rem 0;">
+            <h2 style="color: var(--primary); margin-top: 0;">📚 Understanding Text Cases</h2>
+
+            <h3 style="color: var(--secondary); margin-top: 1.5rem;">What Are Text Cases?</h3>
+            <p>Text case refers to the way capitalization is applied to letters in text. Different cases serve different purposes in writing, coding, and content creation. Understanding these cases helps ensure your content follows proper formatting standards and maintains professional appearance.</p>
+
+            <h3 style="color: var(--secondary);">Common Text Cases Explained</h3>
+
+            <div style="background: #F9FAFB; padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
+                <h4 style="margin-top: 0; color: var(--text-primary);">1. lowercase</h4>
+                <p style="margin-bottom: 0.5rem;"><strong>Example:</strong> "the quick brown fox jumps over the lazy dog"</p>
+                <p>All letters are lowercase. Most common in body text, URLs, and email addresses. Used in technical documentation and coding conventions. Improves readability in large blocks of text.</p>
+            </div>
+
+            <div style="background: #F9FAFB; padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
+                <h4 style="margin-top: 0; color: var(--text-primary);">2. UPPERCASE</h4>
+                <p style="margin-bottom: 0.5rem;"><strong>Example:</strong> "THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG"</p>
+                <p>All letters are capitalized. Used for acronyms, headings, emphasis, and titles. Can reduce readability in long text. Effective in headers, buttons, and attention-grabbing content.</p>
+            </div>
+
+            <div style="background: #F9FAFB; padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
+                <h4 style="margin-top: 0; color: var(--text-primary);">3. Title Case</h4>
+                <p style="margin-bottom: 0.5rem;"><strong>Example:</strong> "The Quick Brown Fox Jumps Over The Lazy Dog"</p>
+                <p>First letter of each word is capitalized. Ideal for headings, titles, and headers. Follows AP Style Guide conventions. Improves scannability and visual hierarchy in documents.</p>
+            </div>
+
+            <div style="background: #F9FAFB; padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
+                <h4 style="margin-top: 0; color: var(--text-primary);">4. Sentence case</h4>
+                <p style="margin-bottom: 0.5rem;"><strong>Example:</strong> "The quick brown fox jumps over the lazy dog"</p>
+                <p>Only the first letter of the sentence is capitalized. Standard for regular writing and body text. Balances readability with professional appearance. Most natural reading format.</p>
+            </div>
+
+            <div style="background: #F9FAFB; padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">
+                <h4 style="margin-top: 0; color: var(--text-primary);">5. Toggle/Invert Case</h4>
+                <p style="margin-bottom: 0.5rem;"><strong>Example:</strong> "tHE QUICK brown FOX jumps OVER the LAZY DOG"</p>
+                <p>Flips the case of each letter (uppercase becomes lowercase, vice versa). Useful for creating unique styling effects or checking case sensitivity. Often used in creative design work.</p>
+            </div>
+
+            <h3 style="color: var(--secondary);">When to Use Each Case</h3>
+            <ul style="line-height: 1.8;">
+                <li><strong>lowercase:</strong> Email addresses, URLs, technical variables, code, file names, hashtags</li>
+                <li><strong>UPPERCASE:</strong> Acronyms, headings, emphasis, attention-grabbing content, brand names</li>
+                <li><strong>Title Case:</strong> Article titles, blog post headlines, book chapters, document headers</li>
+                <li><strong>Sentence case:</strong> Regular paragraphs, body text, email messages, captions</li>
+                <li><strong>Toggle Case:</strong> Creative effects, password generation, testing case sensitivity</li>
+            </ul>
+
+            <h3 style="color: var(--secondary);">Text Cases in Professional Writing</h3>
+            <p>Different industries and platforms have specific case conventions. Websites often use Title Case for headlines to improve scannability. Academic writing prefers sentence case for consistency. Programming requires specific cases (camelCase, snake_case) for variable naming. Social media mixes cases for visual emphasis. Understanding these conventions helps your content appear more professional and follow industry standards.</p>
+
+            <h3 style="color: var(--secondary);">Technical Applications</h3>
+            <p>In programming, text cases have special names: <strong>camelCase</strong> (myVariableName), <strong>PascalCase</strong> (MyClassName), <strong>snake_case</strong> (my_variable_name), and <strong>kebab-case</strong> (my-file-name). Different programming languages prefer different conventions. This tool helps developers quickly format text according to their language's style guide.</p>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="card" style="margin: 2rem 0;">
+            <h2 style="color: var(--primary); margin-top: 0;">❓ Frequently Asked Questions</h2>
+
+            <details style="background: #F9FAFB; padding: 1rem; border-radius: 8px; margin: 0.75rem 0; cursor: pointer;">
+                <summary style="font-weight: 600; color: var(--primary);">What's the difference between Title Case and Capitalize?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Title Case capitalizes the first letter of <strong>every word</strong> (The Quick Brown Fox), while Capitalize only capitalizes the first letter of the <strong>first word</strong> (The quick brown fox). Title Case is preferred for headings and titles, while Capitalize is better for sentences and regular text.</p>
+            </details>
+
+            <details style="background: #F9FAFB; padding: 1rem; border-radius: 8px; margin: 0.75rem 0; cursor: pointer;">
+                <summary style="font-weight: 600; color: var(--primary);">Can I convert multiple paragraphs at once?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Yes! Our converter handles multiple paragraphs, line breaks, and large blocks of text. Simply paste everything into the input field and select your desired case. Line breaks and formatting are preserved in the output.</p>
+            </details>
+
+            <details style="background: #F9FAFB; padding: 1rem; border-radius: 8px; margin: 0.75rem 0; cursor: pointer;">
+                <summary style="font-weight: 600; color: var(--primary);">Does the converter handle special characters and numbers?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Absolutely! Numbers remain unchanged. Special characters, punctuation, and symbols are preserved exactly as they are. Only alphabetic characters are affected by case conversion, ensuring your text structure stays intact.</p>
+            </details>
+
+            <details style="background: #F9FAFB; padding: 1rem; border-radius: 8px; margin: 0.75rem 0; cursor: pointer;">
+                <summary style="font-weight: 600; color: var(--primary);">Is my text stored or shared when I use this converter?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">No! Everything happens in your browser. Your text is converted locally on your device and never sent to our servers. It's not stored, logged, or shared. Complete privacy and security guaranteed.</p>
+            </details>
+
+            <details style="background: #F9FAFB; padding: 1rem; border-radius: 8px; margin: 0.75rem 0; cursor: pointer;">
+                <summary style="font-weight: 600; color: var(--primary);">Can I use this for programming variable names?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Our converter is great for converting between basic cases. For programming-specific formats (camelCase, snake_case, PascalCase), this tool provides the foundation, though some languages require manual adjustment for proper syntax. It's perfect for quickly converting base text before applying language-specific rules.</p>
+            </details>
+
+            <details style="background: #F9FAFB; padding: 1rem; border-radius: 8px; margin: 0.75rem 0; cursor: pointer;">
+                <summary style="font-weight: 600; color: var(--primary);">What devices and browsers support this tool?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">This converter works on all modern devices and browsers: Chrome, Firefox, Safari, Edge, and mobile browsers. No installation, no downloads. Simply open in any browser and start converting. Works on Windows, Mac, Linux, iOS, and Android.</p>
+            </details>
+
+            <details style="background: #F9FAFB; padding: 1rem; border-radius: 8px; margin: 0.75rem 0; cursor: pointer;">
+                <summary style="font-weight: 600; color: var(--primary);">How do I copy the converted text to use elsewhere?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">After converting your text, click the "Copy to Clipboard" button below the output box. The converted text is instantly copied and ready to paste anywhere (documents, code editors, email, social media, etc.). You'll see a confirmation message when copied successfully.</p>
+            </details>
+        </section>
+
+        <!-- CTA Section -->
+        <div class="card" style="background: linear-gradient(135deg, var(--primary) 0%, #1F2937 100%); color: white; margin: 2rem 0;">
+            <h2 style="color: var(--accent); margin-top: 0;">Ready to Convert Your Text?</h2>
+            <p style="font-size: 1.05rem; margin-bottom: 1.5rem;">Start converting text between different cases instantly. No sign-up, no limits, completely free.</p>
+            <a href="#textInput" style="display: inline-block; padding: 1rem 2rem; background: var(--accent); color: var(--primary); text-decoration: none; border-radius: 8px; font-weight: 600; transition: all 0.3s;">Convert Text Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>⚙️ ToolKit Pro</h4>
+                <p style="color: #D1D5DB; font-size: 0.95rem;">Smart online tools designed for productivity and simplicity.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tools</h4>
+                <ul>
+                    <li><a href="bmi-calculator.html">BMI Calculator</a></li>
+                    <li><a href="word-counter.html">Word Counter</a></li>
+                    <li><a href="password-generator.html">Password Generator</a></li>
+                    <li><a href="age-calculator.html">Age Calculator</a></li>
+                    <li><a href="username-generator.html">Username Generator</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ToolKit Pro. All rights reserved. | Designed with ❤️ for your productivity.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Text Case Conversion Functions
+        function convertCase(caseType) {
+            const input = document.getElementById('textInput').value;
+            let output = '';
+
+            switch(caseType) {
+                case 'lowercase':
+                    output = input.toLowerCase();
+                    break;
+                case 'uppercase':
+                    output = input.toUpperCase();
+                    break;
+                case 'capitalize':
+                    output = input.charAt(0).toUpperCase() + input.slice(1).toLowerCase();
+                    break;
+                case 'title':
+                    output = input.replace(/\b\w/g, char => char.toUpperCase());
+                    break;
+                case 'sentence':
+                    output = input.charAt(0).toUpperCase() + input.slice(1).toLowerCase();
+                    break;
+                case 'toggle':
+                    output = input.split('').map(char => {
+                        return char === char.toUpperCase() ? char.toLowerCase() : char.toUpperCase();
+                    }).join('');
+                    break;
+                case 'alternating':
+                    output = input.split('').map((char, index) => {
+                        return index % 2 === 0 ? char.toUpperCase() : char.toLowerCase();
+                    }).join('');
+                    break;
+            }
+
+            document.getElementById('textOutput').textContent = output;
+        }
+
+        function copyOutput() {
+            const output = document.getElementById('textOutput').textContent;
+            if (output === 'Your converted text will appear here...') {
+                alert('Please convert some text first!');
+                return;
+            }
+            navigator.clipboard.writeText(output).then(() => {
+                const btn = document.getElementById('copyBtn');
+                const originalText = btn.textContent;
+                btn.textContent = '✓ Copied!';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                }, 2000);
+            }).catch(err => {
+                alert('Failed to copy: ' + err);
+            });
+        }
+
+        function clearText() {
+            document.getElementById('textInput').value = '';
+            document.getElementById('textOutput').textContent = 'Your converted text will appear here...';
+        }
+        // Navigation menu + dropdown behavior
+        const navToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.getElementById('navMenu');
+        const navDropdowns = document.querySelectorAll('.nav-dropdown');
+        const mobileQuery = window.matchMedia('(max-width: 768px)');
+
+        function closeAllDropdowns() {
+            navDropdowns.forEach(dd => dd.classList.remove('active'));
+        }
+
+        function closeMobileMenu() {
+            if (!navMenu || !navToggle) return;
+            navMenu.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+        }
+
+        if (navToggle && navMenu) {
+            navToggle.addEventListener('click', function() {
+                const isOpen = navMenu.classList.toggle('open');
+                navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                if (!isOpen) closeAllDropdowns();
+            });
+        }
+
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(trigger => {
+            trigger.addEventListener('click', function(e) {
+                if (mobileQuery.matches) {
+                    e.preventDefault();
+                }
+
+                const parentDropdown = this.parentElement;
+                const willOpen = !parentDropdown.classList.contains('active');
+                closeAllDropdowns();
+                if (willOpen) {
+                    parentDropdown.classList.add('active');
+                }
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                closeAllDropdowns();
+            }
+
+            if (mobileQuery.matches && navMenu && navToggle && !e.target.closest('nav')) {
+                closeMobileMenu();
+            }
+        });
+
+        window.addEventListener('resize', function() {
+            if (!mobileQuery.matches) {
+                closeMobileMenu();
+                closeAllDropdowns();
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+

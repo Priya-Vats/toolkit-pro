@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Word Counter Tool - Count words, characters, and sentences instantly. Perfect for students, writers, and content creators. No signup required.">
+    <meta name="keywords" content="word counter, character counter, sentence counter, text counter, writing tool, free online tool">
+    <meta name="author" content="ToolKit Pro">
+    <meta name="theme-color" content="#111827">
+    <title>Word Counter – Free Online Character & Sentence Counter | ToolKit Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">ToolKit Pro</a>
+            <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
+            <ul class="nav-links" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li class="nav-dropdown">
+                    <button class="nav-dropdown-trigger">Services</button>
+                    <div class="nav-dropdown-content">
+                        <a href="bmi-calculator.html">BMI Calculator</a>
+                        <a href="word-counter.html">Word Counter</a>
+                        <a href="password-generator.html">Password Generator</a>
+                        <a href="age-calculator.html">Age Calculator</a>
+                        <a href="username-generator.html">Username Generator</a>
+                        <a href="text-case-converter.html">Text Case Converter</a>
+                    </div>
+                </li>
+                <li><a href="about.html">About</a></li>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Tool Section -->
+    <section class="container mt-4">
+        <h1 style="color: var(--primary); margin-bottom: 0.5rem;">Word Counter</h1>
+        <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 2rem;">Count words, characters, and sentences in real-time. Perfect for essays, articles, and any written content.</p>
+
+        <div class="card">
+            <h2 style="margin-top: 0;">Start Counting</h2>
+            <textarea id="wordCounterInput" placeholder="Paste or type your text here..." style="min-height: 300px; width: 100%; padding: 1rem; border: 2px solid var(--primary); border-radius: 8px; font-family: monospace; font-size: 0.95rem;" onkeyup="updateWordCount()"></textarea>
+
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem;">
+                <div style="background: var(--accent); color: white; padding: 1.5rem; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Words</div>
+                    <div style="font-size: 2rem; font-weight: 700; margin-top: 0.5rem;" id="wordCount">0</div>
+                </div>
+                <div style="background: var(--secondary); color: white; padding: 1.5rem; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Characters</div>
+                    <div style="font-size: 2rem; font-weight: 700; margin-top: 0.5rem;" id="charCount">0</div>
+                </div>
+                <div style="background: var(--primary); color: white; padding: 1.5rem; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Sentences</div>
+                    <div style="font-size: 2rem; font-weight: 700; margin-top: 0.5rem;" id="sentenceCount">0</div>
+                </div>
+                <div style="background: #9CA3AF; color: white; padding: 1.5rem; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Paragraphs</div>
+                    <div style="font-size: 2rem; font-weight: 700; margin-top: 0.5rem;" id="paragraphCount">0</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use Section -->
+    <section class="container mt-4">
+        <h2>How to Use the Word Counter</h2>
+        <div style="background: var(--background); padding: 2rem; border-radius: 12px; border-left: 4px solid var(--accent);">
+            <ol style="line-height: 2;">
+                <li><strong>Paste Your Text:</strong> Copy text from any source and paste it into the textarea above.</li>
+                <li><strong>Or Type Directly:</strong> Type or write your content directly in the text field.</li>
+                <li><strong>Real-Time Counting:</strong> The word, character, sentence, and paragraph counts update instantly as you type.</li>
+                <li><strong>Check Your Stats:</strong> View all statistics in the colorful boxes above the text area.</li>
+                <li><strong>Clear When Needed:</strong> Simply select all text and delete to start fresh.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- What is Counted Section -->
+    <section class="container mt-4">
+        <h2>What Gets Counted?</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;">
+            <div class="card" style="background: var(--background); border-left: 4px solid var(--accent);">
+                <h3 style="margin-top: 0;">Words</h3>
+                <p>Any sequence of characters separated by spaces or punctuation is counted as a word. Numbers, abbreviations, and hyphenated words count as separate word units.</p>
+            </div>
+            <div class="card" style="background: var(--background); border-left: 4px solid var(--secondary);">
+                <h3 style="margin-top: 0;">Characters</h3>
+                <p>Every character is counted, including letters, numbers, punctuation marks, and spaces. This gives you the total length of your text.</p>
+            </div>
+            <div class="card" style="background: var(--background); border-left: 4px solid var(--primary);">
+                <h3 style="margin-top: 0;">Sentences</h3>
+                <p>Sentences are identified by periods (.), question marks (?), and exclamation marks (!). Each sentence must end with one of these punctuation marks to be counted.</p>
+            </div>
+            <div class="card" style="background: var(--background); border-left: 4px solid #9CA3AF;">
+                <h3 style="margin-top: 0;">Paragraphs</h3>
+                <p>Paragraphs are sections of text separated by line breaks (pressing Enter/Return). Multiple spaces don't create new paragraphs – only actual line breaks count.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Use Word Counter Section -->
+    <section class="container mt-4">
+        <h2>Why Use a Word Counter?</h2>
+        <div style="background: var(--background); padding: 2rem; border-radius: 12px;">
+            <h3>For Students & Academic Writing</h3>
+            <p>Meet essay and assignment word count requirements with precision. Keep track of your writing length while working on research papers, dissertations, and academic submissions. Many instructors have specific word count requirements, and our tool helps you stay on target.</p>
+
+            <h3>For Content Creators & Bloggers</h3>
+            <p>Monitor content length for SEO optimization and engagement. Different content types perform better at different lengths – blog posts typically work well between 1,000-2,000 words, while social media captions should be concise. Our counter helps you optimize for your platform.</p>
+
+            <h3>For Professional Writers & Journalists</h3>
+            <p>Meet publication deadlines and article requirements. News outlets, magazines, and websites often have specific word count requirements. Accurate counting ensures your submissions meet editorial guidelines.</p>
+
+            <h3>For Language Learners</h3>
+            <p>Track your writing progress and vocabulary growth. Set daily writing goals and monitor your improvement over time. Word counting helps you practice and measure language proficiency development.</p>
+
+            <h3>For Social Media Managers</h3>
+            <p>Craft messages that fit platform limitations and maximize engagement. Social platforms have character limits (like Twitter), and our tool helps you compose the perfect message length.</p>
+
+            <h3>Key Benefits of Our Word Counter</h3>
+            <ul>
+                <li><strong>100% Free:</strong> No subscription, no registration, completely free forever</li>
+                <li><strong>Instant Results:</strong> Real-time counting as you type</li>
+                <li><strong>Privacy Protected:</strong> Your text never leaves your browser</li>
+                <li><strong>Multiple Metrics:</strong> Words, characters, sentences, and paragraphs</li>
+                <li><strong>Works Offline:</strong> Use it without internet connection</li>
+                <li><strong>No Ads Distraction:</strong> Clean, focused interface</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="container mt-4">
+        <h2>Frequently Asked Questions</h2>
+        <div style="border-top: 2px solid var(--primary);">
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">How does the word counter count words?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Our word counter identifies words by looking for sequences of characters separated by spaces or punctuation. Each separate sequence counts as one word. Numbers, abbreviations, and hyphenated terms are counted accordingly.</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">Are contractions counted as one word or two?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Contractions like "don't," "can't," and "it's" are counted as single words because they are not separated by spaces. This is the standard method used in most word counting tools and academic institutions.</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">Does the counter include spaces in character count?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Yes, spaces are included in the character count. This gives you the true length of your text file. Some tools count "characters without spaces" separately – our main counter includes all spaces.</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">How are numbers and special characters counted?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Numbers and special characters are counted as characters in the character count. In word count, numbers that stand alone (like "123") count as one word, while numbers within words are part of that word.</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">Is my text data privacy protected?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Absolutely! Our word counter is 100% browser-based. Your text is processed entirely in your browser and never sent to any server. We don't collect, store, or transmit any data. Your privacy is completely protected.</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">Can I use this tool offline?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Once the page loads, yes! Since everything runs in your browser, you can continue using the word counter even without an internet connection. Simply load the page once while online, then you can use it offline anytime.</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="container mt-4 mb-4">
+        <div class="card" style="background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%); color: white; text-align: center;">
+            <h2 style="margin-top: 0; color: white;">Start Counting Now</h2>
+            <p>Use our free word counter to analyze your writing and meet your content requirements.</p>
+            <a href="#top" class="cta-btn" style="background: white; color: var(--accent); border: none; margin-top: 1rem;">Count Your Words</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>⚙️ ToolKit Pro</h4>
+                <p style="color: #D1D5DB; font-size: 0.95rem;">Smart online tools designed for productivity and simplicity.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tools</h4>
+                <ul>
+                    <li><a href="bmi-calculator.html">BMI Calculator</a></li>
+                    <li><a href="word-counter.html">Word Counter</a></li>
+                    <li><a href="password-generator.html">Password Generator</a></li>
+                    <li><a href="age-calculator.html">Age Calculator</a></li>
+                    <li><a href="username-generator.html">Username Generator</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ToolKit Pro. All rights reserved. | Designed with ❤️ for your productivity.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Navigation menu + dropdown behavior
+        const navToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.getElementById('navMenu');
+        const navDropdowns = document.querySelectorAll('.nav-dropdown');
+        const mobileQuery = window.matchMedia('(max-width: 768px)');
+
+        function closeAllDropdowns() {
+            navDropdowns.forEach(dd => dd.classList.remove('active'));
+        }
+
+        function closeMobileMenu() {
+            if (!navMenu || !navToggle) return;
+            navMenu.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+        }
+
+        if (navToggle && navMenu) {
+            navToggle.addEventListener('click', function() {
+                const isOpen = navMenu.classList.toggle('open');
+                navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                if (!isOpen) closeAllDropdowns();
+            });
+        }
+
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(trigger => {
+            trigger.addEventListener('click', function(e) {
+                if (mobileQuery.matches) {
+                    e.preventDefault();
+                }
+
+                const parentDropdown = this.parentElement;
+                const willOpen = !parentDropdown.classList.contains('active');
+                closeAllDropdowns();
+                if (willOpen) {
+                    parentDropdown.classList.add('active');
+                }
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                closeAllDropdowns();
+            }
+
+            if (mobileQuery.matches && navMenu && navToggle && !e.target.closest('nav')) {
+                closeMobileMenu();
+            }
+        });
+
+        window.addEventListener('resize', function() {
+            if (!mobileQuery.matches) {
+                closeMobileMenu();
+                closeAllDropdowns();
+            }
+        });
+
+        // ============= WORD COUNTER =============
+        function updateWordCount() {
+            const text = document.getElementById('wordCounterInput').value;
+            
+            // Word count
+            const words = text.trim().length > 0 ? text.trim().split(/\s+/).length : 0;
+            document.getElementById('wordCount').textContent = words;
+            
+            // Character count (with spaces)
+            document.getElementById('charCount').textContent = text.length;
+            
+            // Sentence count
+            const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
+            document.getElementById('sentenceCount').textContent = text.trim().length > 0 ? sentences : 0;
+            
+            // Paragraph count
+            const paragraphs = text.split(/\n+/).filter(p => p.trim().length > 0).length;
+            document.getElementById('paragraphCount').textContent = text.trim().length > 0 ? paragraphs : 0;
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', updateWordCount);
+    </script>
+</body>
+</html>
+
+
+

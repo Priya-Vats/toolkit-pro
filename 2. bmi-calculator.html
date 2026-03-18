@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free BMI Calculator - Calculate your Body Mass Index in metric or imperial units. Instant results with health categories. No signup required.">
+    <meta name="keywords" content="BMI calculator, body mass index, health calculator, weight calculator, free BMI tool">
+    <meta name="author" content="ToolKit Pro">
+    <meta name="theme-color" content="#111827">
+    <title>BMI Calculator – Free Body Mass Index Calculator | ToolKit Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">ToolKit Pro</a>
+            <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">&#9776;</button>
+            <ul class="nav-links" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li class="nav-dropdown">
+                    <button class="nav-dropdown-trigger">Services</button>
+                    <div class="nav-dropdown-content">
+                        <a href="bmi-calculator.html">BMI Calculator</a>
+                        <a href="word-counter.html">Word Counter</a>
+                        <a href="password-generator.html">Password Generator</a>
+                        <a href="age-calculator.html">Age Calculator</a>
+                        <a href="username-generator.html">Username Generator</a>
+                        <a href="text-case-converter.html">Text Case Converter</a>
+                    </div>
+                </li>
+                <li><a href="about.html">About</a></li>
+                
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Tool Section -->
+    <section class="container mt-4">
+        <h1 style="color: var(--primary); margin-bottom: 0.5rem;">BMI Calculator</h1>
+        <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 2rem;">Calculate your Body Mass Index and discover your health category instantly</p>
+
+        <div class="card">
+            <h2 style="margin-top: 0;">Calculate Your BMI</h2>
+            
+            <div class="radio-group" style="margin-bottom: 2rem;">
+                <div class="radio-item" style="display: inline-block; margin-right: 2rem;">
+                    <input type="radio" id="unitMetric" name="unit" value="metric" checked onchange="updateBMIUnits()">
+                    <label for="unitMetric" style="margin-left: 0.5rem;">Metric (kg, cm)</label>
+                </div>
+                <div class="radio-item" style="display: inline-block;">
+                    <input type="radio" id="unitImperial" name="unit" value="imperial" onchange="updateBMIUnits()">
+                    <label for="unitImperial" style="margin-left: 0.5rem;">Imperial (lbs, in)</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="bmiHeight"><span id="heightLabel">Height (cm):</span></label>
+                <input type="number" id="bmiHeight" placeholder="170" step="0.1">
+            </div>
+
+            <div class="form-group">
+                <label for="bmiWeight"><span id="weightLabel">Weight (kg):</span></label>
+                <input type="number" id="bmiWeight" placeholder="70" step="0.1">
+            </div>
+
+            <button onclick="calculateBMI()" style="width: 100%; padding: 0.75rem; font-size: 1rem;">Calculate BMI</button>
+
+            <div id="bmiOutput" style="margin-top: 2rem; padding: 1.5rem; background: var(--accent); color: white; border-radius: 12px; display: none;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <div style="font-size: 0.9rem; opacity: 0.9;">Your BMI Score</div>
+                        <div style="font-size: 2.5rem; font-weight: 700; margin-top: 0.5rem;" id="bmiValue">-</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; opacity: 0.9;">Health Category</div>
+                        <div style="font-size: 2rem; font-weight: 700; margin-top: 0.5rem;" id="bmiCategory">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Use Section -->
+    <section class="container mt-4">
+        <h2>How to Use the BMI Calculator</h2>
+        <div style="background: var(--background); padding: 2rem; border-radius: 12px; border-left: 4px solid var(--accent);">
+            <ol style="line-height: 2;">
+                <li><strong>Select Units:</strong> Choose between Metric (kg/cm) or Imperial (lbs/in) based on your preference.</li>
+                <li><strong>Enter Height:</strong> Input your height in the selected unit. For example, 170 cm or 5'7".</li>
+                <li><strong>Enter Weight:</strong> Input your current weight in the selected unit. For example, 70 kg or 154 lbs.</li>
+                <li><strong>Click Calculate:</strong> Press "Calculate BMI" to instantly see your Body Mass Index.</li>
+                <li><strong>Check Your Category:</strong> Your result displays your BMI score and health category.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- BMI Categories Section -->
+    <section class="container mt-4">
+        <h2>Understanding BMI Categories</h2>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;">
+            <div class="card" style="background: #E8F5E9; border-left: 4px solid #10B981;">
+                <h3 style="color: #10B981; margin-top: 0;">Underweight</h3>
+                <p style="margin: 0;"><strong>BMI: Less than 18.5</strong></p>
+                <p>Below healthy weight range. Consider consulting a healthcare professional.</p>
+            </div>
+            <div class="card" style="background: #E8F5E9; border-left: 4px solid #10B981;">
+                <h3 style="color: #10B981; margin-top: 0;">Normal Weight</h3>
+                <p style="margin: 0;"><strong>BMI: 18.5 - 24.9</strong></p>
+                <p>Healthy weight range. Maintain balanced diet and regular exercise.</p>
+            </div>
+            <div class="card" style="background: #FFF3E0; border-left: 4px solid #F59E0B;">
+                <h3 style="color: #F59E0B; margin-top: 0;">Overweight</h3>
+                <p style="margin: 0;"><strong>BMI: 25.0 - 29.9</strong></p>
+                <p>Above healthy range. Focus on healthy habits and exercise.</p>
+            </div>
+            <div class="card" style="background: #FFEBEE; border-left: 4px solid #EF4444;">
+                <h3 style="color: #EF4444; margin-top: 0;">Obese</h3>
+                <p style="margin: 0;"><strong>BMI: 30 or above</strong></p>
+                <p>Health concern. Consult healthcare provider for guidance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Educational Content Section -->
+    <section class="container mt-4">
+        <h2>What is BMI and Why It Matters?</h2>
+        <div style="background: var(--background); padding: 2rem; border-radius: 12px;">
+            <p>Body Mass Index (BMI) is a measure of body fat based on height and weight that applies to adult men and women. It's calculated by dividing a person's weight in kilograms by the square of their height in meters (or by dividing weight in pounds by height in inches, then multiplying by 703).</p>
+
+            <h3>The BMI Formula</h3>
+            <p><strong>BMI = Weight (kg) ÷ Height (m)²</strong></p>
+            <p>Or in Imperial units: <strong>BMI = [Weight (lbs) ÷ Height (in)²] × 703</strong></p>
+
+            <h3>History and Development</h3>
+            <p>BMI was developed by Adolphe Quetelet, a Belgian mathematician, in the 1830s. It was initially called the "Quetelet Index." In 1972, the term BMI was officially coined when the World Health Organization adopted it as the standard measure of relative weight. The modern categories (Underweight, Normal, Overweight, Obese) were established by the National Heart, Lung, and Blood Institute in 1998.</p>
+
+            <h3>Why Use BMI?</h3>
+            <p>BMI is widely used in medical practice because it's:</p>
+            <ul>
+                <li><strong>Simple to calculate:</strong> Requires only height and weight (no special equipment needed)</li>
+                <li><strong>Non-invasive:</strong> No medical procedures or tests required</li>
+                <li><strong>Cost-effective:</strong> Free to calculate and accessible to everyone</li>
+                <li><strong>Population-level screening:</strong> Useful for tracking obesity trends in populations</li>
+                <li><strong>Evidence-based:</strong> Correlates with health risks for most people</li>
+            </ul>
+
+            <h3>Limitations of BMI</h3>
+            <p>While useful, BMI has limitations. It doesn't distinguish between muscle and fat – athletes with high muscle mass may have high BMI despite low body fat. It doesn't account for bone density, gender, age, or ethnicity variations. For more comprehensive health assessment, consult with healthcare professionals.</p>
+
+            <h3>Healthy Weight Management Tips</h3>
+            <ul>
+                <li>Maintain a balanced diet rich in fruits, vegetables, and whole grains</li>
+                <li>Exercise regularly – aim for 150 minutes of moderate activity weekly</li>
+                <li>Stay hydrated by drinking plenty of water</li>
+                <li>Get adequate sleep (7-9 hours per night)</li>
+                <li>Manage stress through meditation, yoga, or other relaxation techniques</li>
+                <li>Consult healthcare professionals for personalized guidance</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="container mt-4">
+        <h2>Frequently Asked Questions</h2>
+        <div style="border-top: 2px solid var(--primary);">
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">What is a healthy BMI range?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">A healthy BMI is typically between 18.5 and 24.9. This range is associated with the lowest health risks for most adults. However, consult your healthcare provider for personalized recommendations.</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">Is BMI accurate for athletes and muscle-building individuals?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">BMI may not be accurate for athletes or people with high muscle mass, as muscle weighs more than fat. Muscle tissue is denser, so individuals with significant muscle mass may have high BMI despite low body fat percentage. Consider other assessments like body composition analysis.</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">Does BMI differ between men and women?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">The BMI formula is the same for men and women, but body composition differences mean healthy BMI ranges might vary. Women typically have higher body fat percentages than men at the same BMI. Healthcare providers may use different cutoffs for personalized assessment.</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">How often should I calculate my BMI?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">BMI is most useful as a long-term tracking tool. Check it monthly or quarterly to monitor trends. Avoid obsessing over daily fluctuations due to water retention, food intake, or other factors. Annual check-ups with healthcare providers are recommended.</p>
+            </details>
+
+            <details style="padding: 1.5rem 0; border-bottom: 1px solid #E5E7EB;">
+                <summary style="cursor: pointer; font-weight: 600; color: var(--primary);">Is this calculator accurate?</summary>
+                <p style="margin-top: 1rem; color: var(--text-secondary);">Yes, our calculator uses the standard BMI formula and provides accurate results. Simply ensure you enter your correct measurements. For medical concerns, consult healthcare professionals who can provide comprehensive assessments.</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="container mt-4 mb-4">
+        <div class="card" style="background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%); color: white; text-align: center;">
+            <h2 style="margin-top: 0; color: white;">Ready to Check Your Health?</h2>
+            <p>Use our free BMI Calculator to get instant insights about your body mass index and health category.</p>
+            <a href="#top" class="cta-btn" style="background: white; color: var(--accent); border: none; margin-top: 1rem;">Calculate Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>⚙️ ToolKit Pro</h4>
+                <p style="color: #D1D5DB; font-size: 0.95rem;">Smart online tools designed for productivity and simplicity.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Tools</h4>
+                <ul>
+                    <li><a href="bmi-calculator.html">BMI Calculator</a></li>
+                    <li><a href="word-counter.html">Word Counter</a></li>
+                    <li><a href="password-generator.html">Password Generator</a></li>
+                    <li><a href="age-calculator.html">Age Calculator</a></li>
+                    <li><a href="username-generator.html">Username Generator</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About Us</a></li>
+                    
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ToolKit Pro. All rights reserved. | Designed with ❤️ for your productivity.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Navigation menu + dropdown behavior
+        const navToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.getElementById('navMenu');
+        const navDropdowns = document.querySelectorAll('.nav-dropdown');
+        const mobileQuery = window.matchMedia('(max-width: 768px)');
+
+        function closeAllDropdowns() {
+            navDropdowns.forEach(dd => dd.classList.remove('active'));
+        }
+
+        function closeMobileMenu() {
+            if (!navMenu || !navToggle) return;
+            navMenu.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+        }
+
+        if (navToggle && navMenu) {
+            navToggle.addEventListener('click', function() {
+                const isOpen = navMenu.classList.toggle('open');
+                navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                if (!isOpen) closeAllDropdowns();
+            });
+        }
+
+        document.querySelectorAll('.nav-dropdown-trigger').forEach(trigger => {
+            trigger.addEventListener('click', function(e) {
+                if (mobileQuery.matches) {
+                    e.preventDefault();
+                }
+
+                const parentDropdown = this.parentElement;
+                const willOpen = !parentDropdown.classList.contains('active');
+                closeAllDropdowns();
+                if (willOpen) {
+                    parentDropdown.classList.add('active');
+                }
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                closeAllDropdowns();
+            }
+
+            if (mobileQuery.matches && navMenu && navToggle && !e.target.closest('nav')) {
+                closeMobileMenu();
+            }
+        });
+
+        window.addEventListener('resize', function() {
+            if (!mobileQuery.matches) {
+                closeMobileMenu();
+                closeAllDropdowns();
+            }
+        });
+
+        // ============= BMI CALCULATOR =============
+        function updateBMIUnits() {
+            const isMetric = document.getElementById('unitMetric').checked;
+            document.getElementById('heightLabel').textContent = isMetric ? 'Height (cm):' : 'Height (inches):';
+            document.getElementById('weightLabel').textContent = isMetric ? 'Weight (kg):' : 'Weight (lbs):';
+            document.getElementById('bmiHeight').placeholder = isMetric ? '170' : '67';
+            document.getElementById('bmiWeight').placeholder = isMetric ? '70' : '154';
+        }
+
+        function calculateBMI() {
+            const height = parseFloat(document.getElementById('bmiHeight').value);
+            const weight = parseFloat(document.getElementById('bmiWeight').value);
+            const isMetric = document.getElementById('unitMetric').checked;
+            const bmiOutput = document.getElementById('bmiOutput');
+            
+            if (!height || !weight || height <= 0 || weight <= 0) {
+                alert('Please enter valid height and weight values!');
+                return;
+            }
+            
+            let bmi;
+            
+            if (isMetric) {
+                // Height in cm, weight in kg
+                const heightInMeters = height / 100;
+                bmi = weight / (heightInMeters * heightInMeters);
+            } else {
+                // Height in inches, weight in lbs
+                bmi = (weight / (height * height)) * 703;
+            }
+            
+            bmi = bmi.toFixed(1);
+            
+            let category = '';
+            if (bmi < 18.5) {
+                category = 'Underweight';
+            } else if (bmi >= 18.5 && bmi < 25) {
+                category = 'Normal Weight';
+            } else if (bmi >= 25 && bmi < 30) {
+                category = 'Overweight';
+            } else {
+                category = 'Obese';
+            }
+            
+            document.getElementById('bmiValue').textContent = bmi;
+            document.getElementById('bmiCategory').textContent = category;
+            bmiOutput.style.display = 'block';
+        }
+
+        // Initialize
+        updateBMIUnits();
+    </script>
+</body>
+</html>
+
+
+
